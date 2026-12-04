@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "modern-my-tools-prefernces-client-side-solution",
+    "id": "56f6d499-c46f-4c99-87d3-9ac025da880b",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.21.1"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "modern-my-tools-prefernces description"
+      },
+      "longDescription": {
+        "default": "modern-my-tools-prefernces description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "modern-my-tools-prefernces Feature",
+        "description": "The feature that activates elements of the modern-my-tools-prefernces solution.",
+        "id": "781ab2da-ca09-4076-881e-822f151c6592",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/modern-my-tools-prefernces.sppkg"
+  }
+}

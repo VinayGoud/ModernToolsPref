@@ -1,0 +1,354 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.myToolsPrefernces {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 0;
+  color: #323130;
+  background: #f5f6f7;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.teams {
+  font-family: $ms-font-family-fallbacks;
+}
+
+.sectionCard {
+  box-sizing: border-box;
+  margin: 0 16px 16px;
+  padding: 20px;
+  border: 1px solid #e1e1e1;
+  border-radius: 8px;
+  background: #ffffff;
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.description {
+  margin: 0 0 16px;
+  color: #605e5c;
+  line-height: 1.4;
+}
+
+.defaultGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(72px, 1fr));
+  gap: 16px;
+}
+
+.defaultTool {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #323130;
+  text-decoration: none;
+  border-radius: 6px;
+
+  &:hover {
+    background: #fafafa;
+  }
+
+  &:focus {
+    outline: 2px solid #0078d4;
+    outline-offset: 3px;
+  }
+}
+
+.defaultIcon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.toolTitle {
+  display: -webkit-box;
+  max-width: 100%;
+  margin-top: 8px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.lowerLayout {
+  display: grid;
+  grid-template-columns: minmax(280px, 35%) minmax(0, 65%);
+  align-items: start;
+  column-gap: 0;
+}
+
+.sectionHeading,
+.allHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.saveArea {
+  min-width: 76px;
+  margin-top: 2px;
+  text-align: right;
+  font-size: 12px;
+}
+
+.saving {
+  color: #605e5c;
+}
+
+.saved {
+  color: #107c10;
+}
+
+.saveFailure {
+  color: #a4262c;
+}
+
+.retryButton {
+  border: 0;
+  padding: 4px;
+  color: #a4262c;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.selectionCount,
+.limitMessage {
+  margin: 4px 0 10px;
+  color: #605e5c;
+  font-size: 13px;
+}
+
+.limitMessage {
+  padding: 8px;
+  border-radius: 4px;
+  color: #8a2a2a;
+  background: #fdf3f4;
+}
+
+.myToolsList {
+  border-top: 1px solid #edebe9;
+}
+
+.myToolRow,
+.allToolRow {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+  border-bottom: 1px solid #edebe9;
+}
+
+.myToolRow {
+  grid-template-columns: 30px 48px minmax(0, 1fr) auto;
+  gap: 8px;
+  min-height: 72px;
+
+  &[draggable="true"] {
+    cursor: grab;
+  }
+
+  &[draggable="true"]:active {
+    cursor: grabbing;
+  }
+}
+
+.dropTarget {
+  outline: 2px dashed #0078d4;
+  outline-offset: -2px;
+  background: #f3f9fd;
+}
+
+.allToolRow {
+  grid-template-columns: 48px minmax(0, 1fr) 36px;
+  gap: 8px;
+  min-height: 76px;
+  padding: 8px 0;
+}
+
+.dragHandle,
+.moveButton,
+.removeButton,
+.addButton {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.dragHandle {
+  width: 30px;
+  color: #605e5c;
+  cursor: grab;
+}
+
+.moveButton {
+  color: #605e5c;
+}
+
+.moveButton:disabled,
+.addButton:disabled {
+  color: #c8c6c4;
+  cursor: not-allowed;
+}
+
+.removeButton {
+  color: #605e5c;
+
+  &:hover {
+    color: #a4262c;
+    background: #fdf3f4;
+  }
+}
+
+.addButton {
+  color: #a4262c;
+  border: 1px solid #e1e1e1;
+
+  &:hover {
+    background: #fdf3f4;
+  }
+}
+
+.rowIcon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.rowText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rowTitle {
+  overflow: hidden;
+  color: #323130;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+a.rowTitle:hover {
+  color: #0078d4;
+  text-decoration: underline;
+}
+
+.rowDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #605e5c;
+  font-size: 12px;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.defaultLabel {
+  color: #605e5c;
+  font-size: 11px;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+}
+
+.allHeading {
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.searchBox {
+  width: min(260px, 45%);
+}
+
+.allToolsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  border-top: 1px solid #edebe9;
+}
+
+.allToolRow:nth-child(odd) {
+  padding-right: 8px;
+}
+
+.emptyState {
+  margin: 16px 0 4px;
+  padding: 16px;
+  border-radius: 6px;
+  color: #605e5c;
+  background: #faf9f8;
+  text-align: center;
+}
+
+.errorCard {
+  margin: 16px;
+  padding: 16px;
+  border: 1px solid #d13438;
+  border-radius: 6px;
+  color: #a4262c;
+  background: #fdf3f4;
+}
+
+@media (max-width: 900px) {
+  .defaultGrid {
+    grid-template-columns: repeat(4, minmax(72px, 1fr));
+  }
+
+  .lowerLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sectionCard {
+    margin-right: 8px;
+    margin-left: 8px;
+    padding: 14px;
+  }
+
+  .defaultGrid,
+  .allToolsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .allHeading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .searchBox {
+    width: 100%;
+  }
+
+  .myToolRow {
+    grid-template-columns: 26px 44px minmax(0, 1fr);
+  }
+
+  .rowActions {
+    grid-column: 3;
+    justify-content: flex-end;
+  }
+}
