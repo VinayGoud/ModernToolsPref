@@ -9,10 +9,19 @@
           "manifest": "./src/webparts/myToolsPrefernces/MyToolsPreferncesWebPart.manifest.json"
         }
       ]
+    },
+    "modern-my-tools-quick-links-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/modernMyToolsQuickLinks/ModernMyToolsQuickLinksWebPart.js",
+          "manifest": "./src/webparts/modernMyToolsQuickLinks/ModernMyToolsQuickLinksWebPart.manifest.json"
+        }
+      ]
     }
   },
   "externals": {},
   "localizedResources": {
-    "MyToolsPreferncesWebPartStrings": "lib/webparts/myToolsPrefernces/loc/{locale}.js"
+    "MyToolsPreferncesWebPartStrings": "lib/webparts/myToolsPrefernces/loc/{locale}.js",
+    "ModernMyToolsQuickLinksWebPartStrings": "lib/webparts/modernMyToolsQuickLinks/loc/{locale}.js"
   }
 }

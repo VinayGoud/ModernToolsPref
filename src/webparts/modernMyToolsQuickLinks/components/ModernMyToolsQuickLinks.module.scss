@@ -1,0 +1,345 @@
+@import '~@microsoft/sp-office-ui-fabric-core/dist/sass/SPFabricCore.scss';
+
+$primary-color: #d32f35;
+$text-color: #333333;
+$secondary-text-color: #666666;
+$border-color: #cccccc;
+$white: #ffffff;
+$font-family: 'Segoe UI', Segoe, Tahoma, Helvetica, Arial, sans-serif;
+$tool-icon-size: 64px;
+$tool-border-radius: 6px;
+
+.quickLinks {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 12px;
+  color: $text-color;
+  background-color: #f2f2f2;
+  font-family: $font-family;
+  font-size: 13px;
+  container-type: inline-size;
+  container-name: modern-tools;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  img {
+    border: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 32px;
+  margin: 0 0 4px;
+  gap: 12px;
+}
+
+.webpartTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: $text-color;
+  font-family: $font-family;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+
+  &::after {
+    content: '';
+    display: inline-block;
+    width: 52px;
+    height: 3px;
+    flex-shrink: 0;
+    border-radius: 1px;
+    background-color: $primary-color;
+  }
+}
+
+.editLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  height: 26px;
+  flex-shrink: 0;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid $secondary-text-color;
+  border-radius: 20px;
+  color: $text-color;
+  background-color: transparent;
+  font-family: $font-family;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: #222222;
+    background-color: #eeeeee;
+    text-decoration: underline;
+  }
+
+  &:active {
+    color: #000000;
+    background-color: #dddddd;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondary-text-color;
+    outline-offset: 3px;
+  }
+}
+
+.configurationWarning {
+  color: $secondary-text-color;
+  font-size: 12px;
+}
+
+.toolsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 0 8px;
+  align-items: start;
+  justify-items: center;
+}
+
+.toolCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  min-height: 104px;
+  margin: 0;
+  padding: 0 2px;
+  text-align: center;
+
+  &:hover {
+    .lineClamp {
+      text-decoration: underline;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $secondary-text-color;
+    outline-offset: 4px;
+    border-radius: $tool-border-radius;
+  }
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: $tool-icon-size;
+  height: $tool-icon-size;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  border-radius: $tool-border-radius;
+  background-color: $white;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: $tool-border-radius;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  &:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.lineClamp {
+  display: -webkit-box;
+  width: 100%;
+  max-width: 110px;
+  max-height: 36px;
+  margin: 8px auto 0;
+  padding: 0 2px;
+  overflow: hidden;
+  color: $text-color;
+  font-family: $font-family;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100px;
+  padding: 24px 0;
+}
+
+.noDataAvailable {
+  width: 100%;
+  margin: 0;
+  padding: 12px 0;
+  color: $text-color;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  text-align: center;
+}
+
+.errorMessage {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 12px 8px;
+  color: $text-color;
+  font-family: $font-family;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  overflow-wrap: break-word;
+}
+
+@container modern-tools (max-width: 360px) {
+  .toolsGrid {
+    column-gap: 6px;
+    row-gap: 24px;
+  }
+
+  .box {
+    width: 56px;
+    height: 56px;
+  }
+
+  .toolCard {
+    min-height: 96px;
+  }
+
+  .lineClamp {
+    max-height: 34px;
+    margin-top: 7px;
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .webpartTitle {
+    gap: 10px;
+    font-size: 18px;
+
+    &::after {
+      width: 36px;
+    }
+  }
+
+  .editLink {
+    min-width: 56px;
+    height: 25px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+}
+
+@container modern-tools (max-width: 280px) {
+  .toolsGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 20px;
+  }
+
+  .box {
+    width: 52px;
+    height: 52px;
+  }
+
+  .toolCard {
+    min-height: 92px;
+  }
+}
+
+@container modern-tools (max-width: 200px) {
+  .toolsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .webpartTitle {
+    font-size: 16px;
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .editLink {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .box,
+  .editLink {
+    border: 1px solid ButtonText;
+  }
+
+  .webpartTitle::after {
+    background-color: ButtonText;
+  }
+
+  .toolCard {
+    color: LinkText;
+  }
+}
+
+@media (max-width: 480px) {
+  .quickLinks {
+    padding: 12px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}

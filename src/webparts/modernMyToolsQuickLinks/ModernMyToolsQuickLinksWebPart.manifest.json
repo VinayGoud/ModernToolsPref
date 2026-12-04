@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "f42d7d10-6c06-4b85-bb86-6e95c65026dc",
+  "alias": "ModernMyToolsQuickLinksWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab", "SharePointFullPage"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Advanced" },
+    "title": { "default": "My Tools Quick Links" },
+    "description": { "default": "Quick links to default and personalized tools" },
+    "officeFabricIconFontName": "Link",
+    "properties": {
+      "title": "My Tools Quick Links",
+      "masterListName": "MyTools",
+      "personalizationListName": "UsersPersonalizedItems",
+      "personalizationColumnName": "Tools",
+      "sourceSiteUrl": "",
+      "preferencesPageUrl": "",
+      "maximumPersonalizedTools": 10,
+      "enableCountryFiltering": true,
+      "enableDateFiltering": true
+    }
+  }]
+}

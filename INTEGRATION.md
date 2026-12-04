@@ -1,6 +1,6 @@
-# Homepage integration contract
+# Homepage Quick Links integration
 
-The existing `ModernMyToolsQuickLinks` web part must read the same SharePoint lists used by `ModernMyToolsPreferences`.
+`ModernMyToolsQuickLinks` and `ModernMyToolsPreferences` are independent web parts in the same SPFx solution and deployment package. Configure Quick Links with the same source site, list names, personalization column, and filtering settings as Preferences.
 
 ## Shared data
 
@@ -21,17 +21,16 @@ Store only the following structure in `UsersPersonalizedItems.Tools`:
 
 Do not copy titles, descriptions, icons, or links into this field.
 
-## Homepage algorithm
+## Quick Links behavior
 
-1. Retrieve visible, country-eligible, and date-eligible items from `MyTools`.
-2. Retrieve the current user's record from `UsersPersonalizedItems` using `User`.
-3. Sort eligible mandatory tools by `Sequence`, then `ID`.
-4. Display mandatory tools first.
-5. Resolve personalized item IDs against the master list.
-6. Exclude hidden, expired, country-ineligible, duplicate, and deleted item IDs.
-7. Sort remaining selections by their `order` value.
-8. Display up to the configured personalized-tool maximum after mandatory tools.
-9. Display the Add More tile last when space allows.
-10. Link Edit and Add More actions to the preferences web part page.
+1. Load and filter the master list using the existing `ToolsService` and `UserProfileService`.
+2. Display eligible default tools first in `Sequence`, then item ID order.
+3. Read the current user's record from `UsersPersonalizedItems` using `User`; an absent record is a valid empty selection.
+4. Resolve saved non-default tool IDs against eligible master items and display them in saved order, up to the configured personalized-tool maximum.
+5. Ignore hidden, expired, country-ineligible, duplicate, deleted, and unavailable item IDs.
+6. Link Edit to the configured Preferences page URL. Quick Links does not add, remove, or reorder selections.
+7. Fetch fresh data when the web part mounts. If personalization fails, show the error while keeping master-derived default tools visible.
 
-The homepage must preserve `QuickLinks` when updating preferences. It must never overwrite the `Tools` value when only changing other personalization data.
+Preferences updates only its configured `Tools` field and does not overwrite `QuickLinks` or other unrelated personalization columns.
+
+Build and package both web parts together with `gulp bundle --ship` and `gulp package-solution --ship`; the package output is `sharepoint/solution/modern-tools-pref.sppkg`.
